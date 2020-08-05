@@ -2,8 +2,8 @@ from django.urls import path
 from library import views
 
 urlpatterns = [
-    path('login.html', views.login, name='login'),
-    path('', views.library, name='library'),
+    path('', views.login_view, name='login'),
+    path('home.html', views.library, name='library'),
     
   
 ]
