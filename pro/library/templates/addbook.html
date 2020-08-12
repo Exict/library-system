@@ -3,18 +3,41 @@
 {% block content %}
 <form method="POST">
     {% csrf_token %}
-<table border="1">
-            
+    <style>
+        table {
+            margin:auto;
+            margin-top: 100px;
+            width: 500px;
+        }
+        input {
+            width: 500px;
+        }
+        select {
+            width: 500px;
+        }
+    </style>
+<table>
+
     <tr>
-    <td>Title</td>
-    <td><input type="text" placeholder="Enter book title.." name="title"></td>
-    </tr>
-    <tr>
-        <td>Genre</td>
+        <tr>
+            <td colspan="2"><h3>Enter new book record</h3></td>
+    
+        </tr>
+        <tr>
+        <td>ID :</td>
+        <td><input type="text" name="id"   value="{{Book.id}}" readonly></td>
+        </tr>
+        <tr>
+        <td>Title :</td>
+        <td><input type="text" name="title"   value="{{Book.title}}"></td>
+        </tr>
+        <tr>
+        <td>Genre :</td>
         <td>
-            <select name="genre">
+            <select name="genre" value="{{Book.genre}}">
                 <option><-- Select Genre --></option>
                 <option>Action</option>
+                <option>Comedy</option>
                 <option>Fantasy</option>
                 <option>Romance</option>
                 <option>Sci-fi</option>
@@ -22,20 +45,19 @@
         </td>
     </tr>
     <tr>
-        <td>Author</td>
-        <td><input type="text" placeholder="Enter book author.." name="author"></td>
+    <td>Author :</td>
+    <td><input type="text" name="author"   value="{{Book.author}}"></td>
+    </tr>   
+    <tr>
+    <td>Quantity:</td>
+    <td><input type="text" name="quantity"   value="{{Book.quantity}}"></td>
     </tr>
     <tr>
-        <td>Quantity</td>
-        <td><input type="text" placeholder="Enter book quantity.." name="quantity"></td>
+    <td>Status :</td>
+    <td><input type="text" name="status"   value="{{Book.status}}"></td>
     </tr>
-    <tr>
-        <td>Status</td>
-        <td><input type="text" placeholder="Enter book status.." name="status"></td>
-    </tr>
-    <tr>
-        <td><input type="submit" value="addbook"></td>
-        <td>
+        <td colspan="2"><input type="submit" value="Submit Book" class="prevent-submit btn btn-primary  btn-sm btn-block">
+
             {% if messages %}
             {% for mess in messages%}
             <b style="color:lightgreen">{{mess}}</b>

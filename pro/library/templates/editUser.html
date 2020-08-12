@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{%block content%}
+<style>
+  table {
+      margin:auto;
+      margin-top: 100px;
+      width: 500px;
+  }
+  input {
+      width: 500px;
+  }
+  select {
+      width: 500px;
+  }
+</style>
+<body>
+<table>
+    <form method="POST" action="/Users/Update/{{User.id}}">
+      {% csrf_token %}
+      <tr>
+        <td colspan="2"><h3>Update User Record</h3></td>
+
+    </tr>
+    <tr>
+    <td>ID :</td>
+    <td><input type="text" name="id"   value="{{User.id}}" readonly></td>
+    </tr>
+    <tr>
+    <td>Mame :</td>
+    <td><input type="text" name="title"   value="{{User.user_name}}"></td>
+    </tr>
+    <tr>
+    <td>Phone No :</td>
+    <td><input type="text" name="genre"   value="{{User.user_mobile}}"></td>
+    </tr>
+    <tr>
+    <td>Gender :</td>
+    <td><input type="text" name="author"   value="{{User.gender}}"></td>
+    </tr>
+    <tr>
+    <td>Joined_date:</td>
+    <td><input type="text" name="quantity"   value="{{User.joined_date}}"></td>
+    </tr>
+    <tr>
+    <td>Current_borrows :</td>
+    <td><input type="text" name="status"   value="{{User.current_borrows}}"></td>
+    </tr>
+    <tr>
+      <td>Current_reserves :</td>
+      <td><input type="text" name="status"   value="{{User.current_reserves}}"></td>
+      </tr>
+    <tr>
+      <td colspan="2"><input type="submit" value="Update User" class="prevent-submit btn btn-primary  btn-sm btn-block"></td>
+      <td>
+        {% if messages %}
+        {% for mess in messages%}
+        <b style="color:lightgreen">{{mess}}</b>
+        {% endfor%}
+        {% endif %}
+    </td>
+    </tr>
+  </table>
+  </form>    
+</body>
+{% endblock %}
+  </html>

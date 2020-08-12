@@ -33,7 +33,6 @@
               <h1></h1>
                 <form action="" method="post">
                  {% csrf_token %}
-                 <a href="{% url 'createBook' %}">creat book</a>
                   <table border="1">
             
                     <tr>
@@ -52,51 +51,95 @@
                       <td>{{result.author}}</td>
                       <td>{{result.quantity}}</td>
                       <td>{{result.status}}</td>
-                      <td><a href="Edit/{{result.id}}">Edit</a></td>
-                      <td><a href="Delete/{{result.id}}" onclick="return confirm('are you sure you want to delete this?')">Delete</a></td>
+                      <td><a href="Books/Edit/{{result.id}}">Edit</a></td>
+                      <td><a href="Books/Delete/{{result.id}}" onclick="return confirm('are you sure you want to delete this?')">Delete</a></td>
                     </tr>
+                    
                     {% endfor %}
 
           
                   </table>
+                  <a class="prevent-submit btn btn-primary  btn-sm btn-block" href="{% url 'createBook' %}">Add Book</a>
                 </form>
 
         </div>
         <div class="tab-pane fade" id="borrow" role="tabpanel" aria-labelledby="profile-tab">
           <table border="1">
             <tr>
+              <th>ID</th>
               <th>Title</th>
               <th>Genre</th>
               <th>Author</th>
               <th>Quantity</th>
-              <th>Status</th>
               <th>Borrowed_by</th>
             </tr>
+            {% for borrow in borrows %}
+            <tr>
+              <td>{{borrow.id}}</td>
+              <td>{{borrow.title}}</td>
+              <td>{{borrow.genre}}</td>
+              <td>{{borrow.author}}</td>
+              <td>{{borrow.quantity}}</td>
+              <td>{{borrow.user_name}}</td>
+           
+            <td><a href="Users/Edit/{{borrow.id}}">Edit</a></td>
+            <td><a href="Issue/Delete/{{borrow.id}}" onclick="return confirm('are you sure you want to delete this?')">Delete</a></td>
+            {% endfor %}
           </table>
+          <a class="prevent-submit btn btn-primary  btn-sm btn-block" href="{% url 'issueBook' %}">Issue Book</a>
         </div>
         <div class="tab-pane fade" id="reserve" role="tabpanel" aria-labelledby="contact-tab">
           <table border="1">
             <tr>
-              <td>Title</td>
-              <td>Genre</td>
-              <td>Author</td>
-              <td>Quantity</td>
-              <td>Status</td>
-              <td>Borrowed_by</td>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Author</th>
+              <th>Quantity</th>
+              <th>Reserved_by</th>
             </tr>
-            
-  
+            {% for reserve in reserves %}
+            <tr>
+              <td>{{reserve.id}}</td>
+              <td>{{reserve.title}}</td>
+              <td>{{reserve.genre}}</td>
+              <td>{{reserve.author}}</td>
+              <td>{{reserve.quantity}}</td>
+              <td>{{reserve.user_name}}</td>
+           
+            <td><a href="Users/Edit/{{reserve.id}}">Edit</a></td>
+            <td><a href="Reserve/Delete/{{reserve.id}}" onclick="return confirm('are you sure you want to delete this?')">Delete</a></td>
+            {% endfor %}
           </table>
+          <a class="prevent-submit btn btn-primary  btn-sm btn-block" href="{% url 'reserveBook' %}">Reserve Book</a>
         </div>
         <div class="tab-pane fade" id="adduser" role="tabpanel" aria-labelledby="contact-tab">
           <table border="1">
             <tr>
-              <td>Name</td>
-              <td>Gender</td>
-              <td>Current_borrowed</td>
-              <td>Current_Reserved</td>
-              <td>Join_date</td>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Gender</th>
+              <th>Current_Reserves</th>
+              <th>Current_borrows</th>
+              <th>Join_date</th>
+              {% for user in users %}
+              <tr>
+                <td>{{user.id}}</td>
+                <td>{{user.user_name}}</td>
+                <td>{{user.user_mobile}}</td>
+                <td>{{user.gender}}</td>
+                <td>{{user.current_reserves}}</td>
+                <td>{{user.current_borrows}}</td>
+                <td>{{user.joined_date}}</td>
+       
+                <td><a href="Users/Edit/{{user.id}}">Edit</a></td>
+                <td><a href="Users/Delete/{{user.id}}" onclick="return confirm('are you sure you want to delete this?')">Delete</a></td>
+              </tr>
+              
+              {% endfor %}
           </table>
+          <a class="prevent-submit btn btn-primary  btn-sm btn-block" href="{% url 'createUser' %}">Register Member</a>
         </div>
       </div>
     </div>

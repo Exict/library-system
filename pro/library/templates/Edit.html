@@ -1,37 +1,53 @@
 {% extends 'base.html' %}
 {% load static %}
-
-<!DOCTYPE html>
-<body lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-    <link rel="stylesheet" href="{% static 'css/mystyle.css' %}">
-</head>
-<body>
 {%block content%}
-<table border="1">
-    <form method="POST" action="/Update/{{Book.id}}">
+<style>
+  table {
+      margin:auto;
+      margin-top: 100px;
+      width: 500px;
+  }
+  input {
+      width: 500px;
+  }
+  select {
+      width: 500px;
+  }
+</style>
+<body>
+<table>
+    <form method="POST" action="/Books/Update/{{Book.id}}">
       {% csrf_token %}
+      <tr>
+        <td colspan="2"><h3>Update Book</h3></td>
+
+    </tr>
     <tr>
-    <td>ID</td>
+    <td>ID :</td>
     <td><input type="text" name="id"   value="{{Book.id}}" readonly></td>
-    <td>Title</td>
+    </tr>
+    <tr>
+    <td>Title :</td>
     <td><input type="text" name="title"   value="{{Book.title}}"></td>
-    <td>Genre</td>
+    </tr>
+    <tr>
+    <td>Genre :</td>
     <td><input type="text" name="genre"   value="{{Book.genre}}"></td>
-    <td>Author</td>
+    </tr>
+    <tr>
+    <td>Author :</td>
     <td><input type="text" name="author"   value="{{Book.author}}"></td>
-    <td>Quantity</td>
+    </tr>
+    <tr>
+    <td>Quantity:</td>
     <td><input type="text" name="quantity"   value="{{Book.quantity}}"></td>
-    <td>Status</td>
+    </tr>
+    <tr>
+    <td>Status :</td>
     <td><input type="text" name="status"   value="{{Book.status}}"></td>
     </tr>
     <tr>
-      <td><input type="submit" value="Update Record"></td>
+      <td colspan="2"><input type="submit" value="Update Record" class="prevent-submit btn btn-primary  btn-sm btn-block"></td>
       <td>
         {% if messages %}
         {% for mess in messages%}

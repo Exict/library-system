@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static%}
+{% block content %}
+<style>
+    table {
+        margin:auto;
+        margin-top: 100px;
+        width: 500px;
+    }
+    input {
+        width: 500px;
+    }
+    select {
+        width: 500px;
+    }
+</style>
+<form method="POST">
+    {% csrf_token %}
+<table>
+    <tr>
+        <td colspan="2"><h3>Register Member</h3></td>
+
+    </tr>
+    <tr>
+        <td>Name :</td>
+        <td><input type="text" placeholder="Enter user name.." name="user_name"></td>
+    </tr>
+    <tr>
+        <td>Phone No. :</td>
+        <td><input type="text" placeholder="Enter user phone.." name="user_mobile"></td>
+    </tr>
+    <tr>
+        <td>Gender :</td>
+        <td><input type="text" placeholder="Enter gender.." name="gender"></td>
+    </tr>
+    <tr>
+        <td>Joined Date :</td>
+        <td><input type="text" placeholder="Enter joined date.." name="joined_date"></td>
+    </tr>
+    <tr>
+        <td>Current_Borrows:</td>
+        <td><input type="text" placeholder="Enter borrows.." name="current_borrows"></td>
+    </tr>
+    <tr>
+        <td>Current_Reserves:</td>
+        <td><input type="text" placeholder="Enter reserves.." name="current_reserves"></td>
+    </tr>
+    <tr>
+        <td colspan="2"><input type="submit" value="Register" class="prevent-submit btn btn-primary  btn-sm btn-block"></td>
+        <td>
+            {% if messages %}
+            {% for mess in messages%}
+            <b style="color:lightgreen">{{mess}}</b>
+            {% endfor%}
+            {% endif %}
+        </td>
+    </tr>
+  </table>
+</form>
+{% endblock %}
